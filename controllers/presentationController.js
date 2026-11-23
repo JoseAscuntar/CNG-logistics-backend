@@ -2,11 +2,15 @@ const makeGetAll = require("./functionFactories/makeGetAll.js");
 const makeGetById = require("./functionFactories/makeGetById.js");
 const { body, validationResult, matchedData } = require("express-validator");
 const db = require("../db/queries/presentationQueries.js");
+const CustomConflictError = require("../errors/CustomConflictError.js");
 const CustomBadRequestError = require("../errors/CustomBadRequestError.js");
 const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
 const { BAD_REQUEST, CREATED, OK } = require("../constants/httpStatusCodes.js");
-const { FOREIGN_KEY_VIOLATION } = require("../constants/postgresErrorCodes.js");
+const {
+    FOREIGN_KEY_VIOLATION,
+    UNIQUE_VIOLATION,
+} = require("../constants/postgresErrorCodes.js");
 
 const getAllPresentations = makeGetAll(db.getAllPresentations);
 const getPresentationById = makeGetById(
@@ -63,6 +67,8 @@ const createPresentation = [
                         "La unidad seleccionada no existe",
                     );
                 }
+            } else if (err.code === UNIQUE_VIOLATION) {
+                throw new CustomConflictError("Ya existe esta presentación");
             }
             throw err;
         }
@@ -102,6 +108,8 @@ const editPresentation = [
                         "La unidad seleccionada no existe",
                     );
                 }
+            } else if (err.code === UNIQUE_VIOLATION) {
+                throw new CustomConflictError("Ya existe esta presentación");
             }
             throw err;
         }

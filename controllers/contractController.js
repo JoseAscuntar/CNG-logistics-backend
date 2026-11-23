@@ -2,10 +2,14 @@ const makeGetAll = require("./functionFactories/makeGetAll.js");
 const makeGetById = require("./functionFactories/makeGetById.js");
 const { body, validationResult, matchedData } = require("express-validator");
 const db = require("../db/queries/contractQueries.js");
+const CustomConflictError = require("../errors/CustomConflictError.js");
 const CustomBadRequestError = require("../errors/CustomBadRequestError.js");
 const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { BAD_REQUEST, CREATED, OK } = require("../constants/httpStatusCodes.js");
-const { FOREIGN_KEY_VIOLATION } = require("../constants/postgresErrorCodes.js");
+const {
+    FOREIGN_KEY_VIOLATION,
+    UNIQUE_VIOLATION,
+} = require("../constants/postgresErrorCodes.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
 
 const getAllContracts = makeGetAll(db.getAllContracts);
@@ -59,6 +63,10 @@ const createContract = [
                         "El cliente seleccionado no existe",
                     );
                 }
+            } else if (err.code === UNIQUE_VIOLATION) {
+                throw new CustomConflictError(
+                    "Ya existe un contrato con este nombre",
+                );
             }
             throw err;
         }
@@ -98,6 +106,10 @@ const editContract = [
                         "El cliente seleccionado no existe",
                     );
                 }
+            } else if (err.code === UNIQUE_VIOLATION) {
+                throw new CustomConflictError(
+                    "Ya existe un contrato con este nombre",
+                );
             }
             throw err;
         }

@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS legal_entities (
 
 CREATE TABLE IF NOT EXISTS contracts (
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  name VARCHAR(100) NOT NULL,
+  name VARCHAR(100) NOT NULL UNIQUE,
   legal_entity_id INTEGER NOT NULL,
   client_id INTEGER NOT NULL,
   active BOOLEAN NOT NULL DEFAULT TRUE,
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS contracts (
 
 CREATE TABLE IF NOT EXISTS products (
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  name VARCHAR(100) NOT NULL,
+  name VARCHAR(100) NOT NULL UNIQUE,
   active BOOLEAN NOT NULL DEFAULT TRUE
 );
 
@@ -65,7 +65,8 @@ CREATE TABLE IF NOT EXISTS presentations (
   active BOOLEAN NOT NULL DEFAULT TRUE,
 
   CONSTRAINT presentations_to_unit FOREIGN KEY (unit_id) REFERENCES units(id),
-  CONSTRAINT presentations_to_product FOREIGN KEY (product_id) REFERENCES products(id)
+  CONSTRAINT presentations_to_product FOREIGN KEY (product_id) REFERENCES products(id),
+  CONSTRAINT unique_presentation UNIQUE (product_id, amount, unit_id)
 );
 
 CREATE TABLE IF NOT EXISTS suppliers (

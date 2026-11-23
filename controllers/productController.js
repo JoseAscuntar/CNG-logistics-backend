@@ -2,9 +2,11 @@ const makeGetAll = require("./functionFactories/makeGetAll.js");
 const makeGetById = require("./functionFactories/makeGetById.js");
 const { body, validationResult, matchedData } = require("express-validator");
 const db = require("../db/queries/productQueries.js");
+const CustomConflictError = require("../errors/CustomConflictError.js");
 const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { BAD_REQUEST, CREATED, OK } = require("../constants/httpStatusCodes.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
+const { UNIQUE_VIOLATION } = require("../constants/postgresErrorCodes.js");
 
 const getAllProducts = makeGetAll(db.getAllProducts);
 const getProductById = makeGetById(
@@ -33,8 +35,17 @@ const createProduct = [
         if (!errors.isEmpty()) {
             return res.status(BAD_REQUEST).json(errors.array());
         }
-        const newProduct = await db.insertProduct(matchedData(req));
-        return res.status(CREATED).json(newProduct);
+        try {
+            const newProduct = await db.insertProduct(matchedData(req));
+            return res.status(CREATED).json(newProduct);
+        } catch (err) {
+            if (err.code === UNIQUE_VIOLATION) {
+                throw new CustomConflictError(
+                    "Ya existe un producto con este nombre",
+                );
+            }
+            throw err;
+        }
     },
 ];
 
@@ -50,12 +61,20 @@ const editProduct = [
         if (!errors.isEmpty()) {
             return res.status(BAD_REQUEST).json(errors.array());
         }
-
-        const updatedProduct = await db.updateProduct(matchedData(req), id);
-        if (!updatedProduct) {
-            throw new CustomNotFoundError("Producto no encontrado");
+        try {
+            const updatedProduct = await db.updateProduct(matchedData(req), id);
+            if (!updatedProduct) {
+                throw new CustomNotFoundError("Producto no encontrado");
+            }
+            return res.status(OK).json(updatedProduct);
+        } catch (err) {
+            if (err.code === UNIQUE_VIOLATION) {
+                throw new CustomConflictError(
+                    "Ya existe un producto con este nombre",
+                );
+            }
+            throw err;
         }
-        return res.status(OK).json(updatedProduct);
     },
 ];
 
