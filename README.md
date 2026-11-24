@@ -51,9 +51,9 @@ There are no DELETE routes, since the values will be deactivated instead of dele
 
 ## Errors
 
-The errors are mostly sent as a JSON with a single property called message (whose value is the error in Spanish).
+The errors are sent as a JSON with a property called message (whose value is the error in Spanish).
 
-If the error is a validation error, then the response is express-validator's array (the value of each property `"msg"` is also the error in Spanish).
+If the error is a validation error, then the response also contains an `"errors"` property that holds express-validator's array (the value of each property `"msg"` is also the error in Spanish and the value of each property `"path"` corresponds to which field).
 
 ### Status Codes
 

@@ -1,11 +1,12 @@
 const makeGetAll = require("./functionFactories/makeGetAll.js");
 const makeGetById = require("./functionFactories/makeGetById.js");
-const { body, validationResult, matchedData } = require("express-validator");
+const { body, matchedData } = require("express-validator");
 const db = require("../db/queries/contractQueries.js");
+const handleValidationErrors = require("../middleware/handleValidationErrors.js");
 const CustomConflictError = require("../errors/CustomConflictError.js");
 const CustomBadRequestError = require("../errors/CustomBadRequestError.js");
 const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
-const { BAD_REQUEST, CREATED, OK } = require("../constants/httpStatusCodes.js");
+const { CREATED, OK } = require("../constants/httpStatusCodes.js");
 const {
     FOREIGN_KEY_VIOLATION,
     UNIQUE_VIOLATION,
@@ -44,11 +45,8 @@ const validateContract = [
 
 const createContract = [
     validateContract,
+    handleValidationErrors,
     async (req, res) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(BAD_REQUEST).json(errors.array());
-        }
         try {
             const newContract = await db.insertContract(matchedData(req));
             return res.status(CREATED).json(newContract);
@@ -75,15 +73,11 @@ const createContract = [
 
 const editContract = [
     validateContract,
+    handleValidationErrors,
     async (req, res) => {
         const id = Number(req.params.contractId);
         if (!Number.isInteger(id) || id <= 0 || id > INTEGER_MAX) {
             throw new CustomNotFoundError("Contrato no encontrado");
-        }
-
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(BAD_REQUEST).json(errors.array());
         }
 
         try {

@@ -1,12 +1,13 @@
 const makeGetAll = require("./functionFactories/makeGetAll.js");
 const makeGetById = require("./functionFactories/makeGetById.js");
-const { body, validationResult, matchedData } = require("express-validator");
+const { body, matchedData } = require("express-validator");
 const db = require("../db/queries/presentationQueries.js");
+const handleValidationErrors = require("../middleware/handleValidationErrors.js");
 const CustomConflictError = require("../errors/CustomConflictError.js");
 const CustomBadRequestError = require("../errors/CustomBadRequestError.js");
 const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
-const { BAD_REQUEST, CREATED, OK } = require("../constants/httpStatusCodes.js");
+const { CREATED, OK } = require("../constants/httpStatusCodes.js");
 const {
     FOREIGN_KEY_VIOLATION,
     UNIQUE_VIOLATION,
@@ -46,11 +47,8 @@ const validatePresentation = [
 
 const createPresentation = [
     validatePresentation,
+    handleValidationErrors,
     async (req, res) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(BAD_REQUEST).json(errors.array());
-        }
         try {
             const newPresentation = await db.insertPresentation(
                 matchedData(req),
@@ -77,15 +75,11 @@ const createPresentation = [
 
 const editPresentation = [
     validatePresentation,
+    handleValidationErrors,
     async (req, res) => {
         const id = Number(req.params.presentationId);
         if (!Number.isInteger(id) || id <= 0 || id > INTEGER_MAX) {
             throw new CustomNotFoundError("Presentación no encontrada");
-        }
-
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(BAD_REQUEST).json(errors.array());
         }
 
         try {
