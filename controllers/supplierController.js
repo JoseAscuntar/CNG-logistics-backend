@@ -100,6 +100,12 @@ const validateSupplier = [
         ),
 ];
 
+const validateActive = [
+    body("active")
+        .isBoolean({ strict: true })
+        .withMessage("Active solo puede ser true o false"),
+];
+
 const createSupplier = [
     validateSupplier,
     handleValidationErrors,
@@ -147,9 +153,29 @@ const editSupplier = [
     },
 ];
 
+const setSupplierActive = [
+    validateActive,
+    handleValidationErrors,
+    async (req, res) => {
+        const id = Number(req.params.supplierId);
+        if (!Number.isInteger(id) || id <= 0 || id > INTEGER_MAX) {
+            throw new CustomNotFoundError("Proveedor no encontrado");
+        }
+        const updatedSupplier = await db.updateSupplierActive(
+            matchedData(req),
+            id,
+        );
+        if (!updatedSupplier) {
+            throw new CustomNotFoundError("Proveedor no encontrado");
+        }
+        return res.status(OK).json(updatedSupplier);
+    },
+];
+
 module.exports = {
     getAllSuppliers,
     getSupplierById,
     createSupplier,
     editSupplier,
+    setSupplierActive,
 };
