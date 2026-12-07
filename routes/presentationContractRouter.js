@@ -4,6 +4,7 @@ const {
     getPresentationContractById,
     createPresentationContract,
     editPresentationContract,
+    setPresentationContractActive,
 } = require("../controllers/presentationContractController.js");
 
 const presentationContractRouter = Router();
@@ -17,6 +18,10 @@ presentationContractRouter.post("/", createPresentationContract);
 presentationContractRouter.put(
     "/:presentationContractId",
     editPresentationContract,
+);
+presentationContractRouter.put(
+    "/:presentationContractId/active",
+    setPresentationContractActive,
 );
 
 module.exports = presentationContractRouter;

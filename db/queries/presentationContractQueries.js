@@ -44,9 +44,23 @@ async function updatePresentationContract({ selling_price }, id) {
     return rows[0];
 }
 
+async function updatePresentationContractActive({ active }, id) {
+    const { rows } = await pool.query(
+        `
+        UPDATE presentation_contracts
+        SET active = $1
+        WHERE id = $2
+        RETURNING *;
+        `,
+        [active, id],
+    );
+    return rows[0];
+}
+
 module.exports = {
     getPresentationContractById,
     getAllPresentationContracts,
     insertPresentationContract,
     updatePresentationContract,
+    updatePresentationContractActive,
 };

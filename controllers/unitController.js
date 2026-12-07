@@ -8,6 +8,7 @@ const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { CREATED, OK } = require("../constants/httpStatusCodes.js");
 const { UNIQUE_VIOLATION } = require("../constants/postgresErrorCodes.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
+const makeSetActive = require("./functionFactories/makeSetActive.js");
 
 const getAllUnits = makeGetAll(db.getAllUnits);
 const getUnitById = makeGetById("unit", db.getUnitById, "Unidad no encontrada");
@@ -69,9 +70,16 @@ const editUnit = [
     },
 ];
 
+const setUnitActive = makeSetActive(
+    "unit",
+    db.updateUnitActive,
+    "Unidad no encontrada",
+);
+
 module.exports = {
     getAllUnits,
     getUnitById,
     createUnit,
     editUnit,
+    setUnitActive,
 };

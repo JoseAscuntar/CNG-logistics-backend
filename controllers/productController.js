@@ -8,6 +8,7 @@ const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { CREATED, OK } = require("../constants/httpStatusCodes.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
 const { UNIQUE_VIOLATION } = require("../constants/postgresErrorCodes.js");
+const makeSetActive = require("./functionFactories/makeSetActive.js");
 
 const getAllProducts = makeGetAll(db.getAllProducts);
 const getProductById = makeGetById(
@@ -73,9 +74,16 @@ const editProduct = [
     },
 ];
 
+const setProductActive = makeSetActive(
+    "product",
+    db.updateProductActive,
+    "Producto no encontrado",
+);
+
 module.exports = {
     getAllProducts,
     getProductById,
     createProduct,
     editProduct,
+    setProductActive,
 };

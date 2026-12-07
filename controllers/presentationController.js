@@ -12,6 +12,7 @@ const {
     FOREIGN_KEY_VIOLATION,
     UNIQUE_VIOLATION,
 } = require("../constants/postgresErrorCodes.js");
+const makeSetActive = require("./functionFactories/makeSetActive.js");
 
 const getAllPresentations = makeGetAll(db.getAllPresentations);
 const getPresentationById = makeGetById(
@@ -110,9 +111,16 @@ const editPresentation = [
     },
 ];
 
+const setPresentationActive = makeSetActive(
+    "presentation",
+    db.updatePresentationActive,
+    "Presentación no encontrada",
+);
+
 module.exports = {
     getAllPresentations,
     getPresentationById,
     createPresentation,
     editPresentation,
+    setPresentationActive,
 };

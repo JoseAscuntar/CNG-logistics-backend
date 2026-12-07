@@ -12,6 +12,7 @@ const {
     UNIQUE_VIOLATION,
 } = require("../constants/postgresErrorCodes.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
+const makeSetActive = require("./functionFactories/makeSetActive.js");
 
 const getAllContracts = makeGetAll(db.getAllContracts);
 const getContractById = makeGetById(
@@ -110,9 +111,16 @@ const editContract = [
     },
 ];
 
+const setContractActive = makeSetActive(
+    "contract",
+    db.updateContractActive,
+    "Contrato no encontrado",
+);
+
 module.exports = {
     getAllContracts,
     getContractById,
     createContract,
     editContract,
+    setContractActive,
 };

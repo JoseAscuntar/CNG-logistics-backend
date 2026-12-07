@@ -8,6 +8,7 @@ const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { CREATED, OK } = require("../constants/httpStatusCodes.js");
 const { UNIQUE_VIOLATION } = require("../constants/postgresErrorCodes.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
+const makeSetActive = require("./functionFactories/makeSetActive.js");
 
 const getAllLegalEntities = makeGetAll(db.getAllLegalEntities);
 const getLegalEntityById = makeGetById(
@@ -87,9 +88,16 @@ const editLegalEntity = [
     },
 ];
 
+const setLegalEntityActive = makeSetActive(
+    "legalEntity",
+    db.updateLegalEntityActive,
+    "Figura jurídica no encontrada",
+);
+
 module.exports = {
     getAllLegalEntities,
     getLegalEntityById,
     createLegalEntity,
     editLegalEntity,
+    setLegalEntityActive,
 };

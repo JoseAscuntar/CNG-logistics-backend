@@ -8,6 +8,7 @@ const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { CREATED, OK } = require("../constants/httpStatusCodes.js");
 const { UNIQUE_VIOLATION } = require("../constants/postgresErrorCodes.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
+const makeSetActive = require("./functionFactories/makeSetActive.js");
 
 const getAllClients = makeGetAll(db.getAllClients);
 const getClientById = makeGetById(
@@ -159,9 +160,16 @@ const editClient = [
     },
 ];
 
+const setClientActive = makeSetActive(
+    "client",
+    db.updateClientActive,
+    "Cliente no encontrado",
+);
+
 module.exports = {
     getAllClients,
     getClientById,
     createClient,
     editClient,
+    setClientActive,
 };

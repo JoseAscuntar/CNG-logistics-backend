@@ -35,7 +35,7 @@ There are three environment variables stored in `.env` (a file at the project ro
 
 ## Endpoints
 
-This backend has 9 paths (each with GET /, GET /:id, POST / and PUT /:id routes):
+This backend has 9 paths (each with GET /, GET /:id, POST /, PUT /:id and PUT /:id/active routes):
 
 - /clients
 - /contracts
@@ -47,9 +47,9 @@ This backend has 9 paths (each with GET /, GET /:id, POST / and PUT /:id routes)
 - /supplier-presentations: the buying price of each presentation from each supplier.
 - /units: units of measurement (for example grams or milliliters)
 
-There are no DELETE routes, since the values will be deactivated instead of deleted (in case they're needed again). Supplier (only this endpoint for now) also has a PUT /:id/active route that takes an object with a boolean `"active"` property.
+There are no DELETE routes, since the values will be deactivated instead of deleted (in case they're needed again). The PUT /:id/active route takes an object with a boolean `"active"` property to activate or deactivate each item.
 
-Deactivated values do not appear on GET /, but they do show up in GET /:id.
+Deactivated values do not appear in GET /, but they do show up in GET /:id.
 
 ## Errors
 

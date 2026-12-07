@@ -79,9 +79,23 @@ async function updateClient(
     return rows[0];
 }
 
+async function updateClientActive({ active }, id) {
+    const { rows } = await pool.query(
+        `
+        UPDATE clients 
+        SET active = $1
+        WHERE id = $2
+        RETURNING *;
+        `,
+        [active, id],
+    );
+    return rows[0];
+}
+
 module.exports = {
     getClientById,
     getAllClients,
     insertClient,
     updateClient,
+    updateClientActive,
 };

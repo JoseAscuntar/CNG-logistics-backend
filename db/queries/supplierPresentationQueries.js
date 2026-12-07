@@ -44,9 +44,23 @@ async function updateSupplierPresentation({ buying_price }, id) {
     return rows[0];
 }
 
+async function updateSupplierPresentationActive({ active }, id) {
+    const { rows } = await pool.query(
+        `
+        UPDATE supplier_presentations 
+        SET active = $1
+        WHERE id = $2
+        RETURNING *;
+        `,
+        [active, id],
+    );
+    return rows[0];
+}
+
 module.exports = {
     getSupplierPresentationById,
     getAllSupplierPresentations,
     insertSupplierPresentation,
     updateSupplierPresentation,
+    updateSupplierPresentationActive,
 };

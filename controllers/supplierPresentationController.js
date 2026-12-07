@@ -12,6 +12,7 @@ const {
     UNIQUE_VIOLATION,
     FOREIGN_KEY_VIOLATION,
 } = require("../constants/postgresErrorCodes.js");
+const makeSetActive = require("./functionFactories/makeSetActive.js");
 
 const getAllSupplierPresentations = makeGetAll(db.getAllSupplierPresentations);
 const getSupplierPresentationById = makeGetById(
@@ -96,9 +97,16 @@ const editSupplierPresentation = [
     },
 ];
 
+const setSupplierPresentationActive = makeSetActive(
+    "supplierPresentation",
+    db.updateSupplierPresentationActive,
+    "Precio de compra no encontrado",
+);
+
 module.exports = {
     getAllSupplierPresentations,
     getSupplierPresentationById,
     createSupplierPresentation,
     editSupplierPresentation,
+    setSupplierPresentationActive,
 };
