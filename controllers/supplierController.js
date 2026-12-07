@@ -8,6 +8,7 @@ const CustomNotFoundError = require("../errors/CustomNotFoundError.js");
 const { CREATED, OK } = require("../constants/httpStatusCodes.js");
 const { UNIQUE_VIOLATION } = require("../constants/postgresErrorCodes.js");
 const { INTEGER_MAX } = require("../constants/limits.js");
+const makeSetActive = require("./functionFactories/makeSetActive.js");
 
 const getAllSuppliers = makeGetAll(db.getAllSuppliers);
 const getSupplierById = makeGetById(
@@ -100,12 +101,6 @@ const validateSupplier = [
         ),
 ];
 
-const validateActive = [
-    body("active")
-        .isBoolean({ strict: true })
-        .withMessage("Active solo puede ser true o false"),
-];
-
 const createSupplier = [
     validateSupplier,
     handleValidationErrors,
@@ -153,24 +148,11 @@ const editSupplier = [
     },
 ];
 
-const setSupplierActive = [
-    validateActive,
-    handleValidationErrors,
-    async (req, res) => {
-        const id = Number(req.params.supplierId);
-        if (!Number.isInteger(id) || id <= 0 || id > INTEGER_MAX) {
-            throw new CustomNotFoundError("Proveedor no encontrado");
-        }
-        const updatedSupplier = await db.updateSupplierActive(
-            matchedData(req),
-            id,
-        );
-        if (!updatedSupplier) {
-            throw new CustomNotFoundError("Proveedor no encontrado");
-        }
-        return res.status(OK).json(updatedSupplier);
-    },
-];
+const setSupplierActive = makeSetActive(
+    "supplier",
+    db.updateSupplierActive,
+    "Proveedor no encontrado",
+);
 
 module.exports = {
     getAllSuppliers,
