@@ -3,6 +3,28 @@
 The backend (Express and PostgreSQL) of the CNG SAS logistics project
 (frontend: https://github.com/JoseAscuntar/CNG-logistics), an order management and audit system for this company.
 
+## Context
+
+### Current process
+
+The logistics of CNG consists of receiving orders from clients, deciding which supplier can produce each of the needed products, and then assigning and sending purchase orders to these factories.
+
+Currently, this procedure is done by having one Excel sheet per supplier, each with all the clients and prices in a table. This creates a purchase order and a remisión (delivery note) that are later sent to the supplier, with a copy stored on the computer.
+
+After this, all the values are manually retyped into an audit board so that they can be reviewed and organized later.
+
+This whole process requires a lot of manual retyping (with no checks), which makes it highly error-prone.
+
+### What this app will do
+
+Each order will be entered by an operator only once, while the app will handle the calculations and the organization of information (as well as the purchase orders and remisiones).
+
+At the same time, each change made to any information in the database (prices, clients, suppliers, etc.) will be recorded along with who made it and when.
+
+There will be two roles: auditor and operator. The auditors are the accountants and managers in CNG, while the operators are those who make the purchase orders.
+
+Any change made to the database by an operator will have to be approved by an auditor. In order for them to do it from any device (even outside the office), it will be a web app.
+
 ## Environment Variables
 
 There are three environment variables stored in `.env` (a file at the project root, which is not committed):
