@@ -47,6 +47,24 @@ VALUES
   ('Panificadora Don Carlos S.A.S', '956845320-4', 'Carlos', 'Calle 34 # 42 - 81', '607 9287342', 'San Gil', 'carlos@doncarlos.com'),
   ('Alimentos La Esquina S.A.S', '301562487-5', 'Doña Rosa', 'Carrera 45 # 33 - 42', NULL, 'Bucaramanga', 'gerencia@dlaesquina.com'),
   ('La Buena Cosecha S.A.S', '685321752-2', 'Catalina', 'Calle 36 # 44 - 25', '601 9287342', 'Bogotá', 'gerente@buenacosecha.com');
+
+INSERT INTO supplier_presentations (supplier_id, presentation_id, buying_price)
+VALUES
+  (1, 4, 500),
+  (1, 5, 1200),
+  (2, 6, 2000),
+  (3, 2, 2500),
+  (3, 3, 3500),
+  (3, 5, 1250);
+
+INSERT INTO presentation_contracts (presentation_id, contract_id, selling_price)
+VALUES
+  (2, 1, 2600),
+  (4, 1, 550),
+  (3, 2, 3520),
+  (6, 2, 2100),
+  (5, 3, 1230),
+  (6, 3, 2050);
 `;
 
 async function main() {
