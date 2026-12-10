@@ -71,7 +71,7 @@ This backend has 9 paths (each with GET /, GET /:id, POST /, PUT /:id and PUT /:
 
 There are no DELETE routes, since the values will be deactivated instead of deleted (in case they're needed again). The PUT /:id/active route takes an object with a boolean `"active"` property to activate or deactivate each item.
 
-Deactivated values do not appear in GET /, but they do show up in GET /:id.
+Deactivated values do not appear in GET /, but they do show up in GET /:id. A value also disappears from GET / when another value it depends on (its parent, through a foreign key) is deactivated. For now, this only applies to presentations, which are hidden when their product or unit is deactivated.
 
 ## Errors
 

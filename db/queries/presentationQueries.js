@@ -10,7 +10,11 @@ async function getPresentationById(id) {
 
 async function getAllPresentations() {
     const { rows } = await pool.query(
-        "SELECT * FROM presentations WHERE active = TRUE",
+        `SELECT presentations.* FROM presentations 
+        JOIN units on unit_id = units.id
+        JOIN products on product_id = products.id
+        WHERE presentations.active = TRUE AND units.active = TRUE AND products.active = TRUE
+        `,
     );
     return rows;
 }
