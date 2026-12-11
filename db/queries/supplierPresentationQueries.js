@@ -10,7 +10,19 @@ async function getSupplierPresentationById(id) {
 
 async function getAllSupplierPresentations() {
     const { rows } = await pool.query(
-        "SELECT * FROM supplier_presentations WHERE active = TRUE",
+        `
+        SELECT supplier_presentations.*
+        FROM supplier_presentations
+            JOIN suppliers ON supplier_id = suppliers.id
+            JOIN presentations ON presentation_id = presentations.id
+            JOIN products ON presentations.product_id = products.id
+            JOIN units ON presentations.unit_id = units.id
+        WHERE supplier_presentations.active = TRUE
+            AND suppliers.active = TRUE
+            AND presentations.active = TRUE
+            AND products.active = TRUE
+            AND units.active = TRUE;
+        `,
     );
     return rows;
 }

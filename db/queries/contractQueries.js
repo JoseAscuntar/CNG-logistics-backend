@@ -9,7 +9,15 @@ async function getContractById(id) {
 
 async function getAllContracts() {
     const { rows } = await pool.query(
-        "SELECT * FROM contracts WHERE active = TRUE",
+        `
+        SELECT contracts.*
+        FROM contracts
+            JOIN legal_entities ON legal_entity_id = legal_entities.id
+            JOIN clients ON client_id = clients.id
+        WHERE contracts.active = TRUE
+            AND legal_entities.active = TRUE
+            AND clients.active = TRUE;
+        `,
     );
     return rows;
 }
